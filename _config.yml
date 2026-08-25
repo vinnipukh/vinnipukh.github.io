@@ -1,8 +1,20 @@
-title: My awesome blog
-description: My writings and thoughts
-remote_theme: "jekyll/minima@v2.5.2" 
-include:
-  - assets/css/style.scss   
-
-markdown: kramdown
+title: "vinnipukh"
+description: "AI & Data Engineering Student at Özyeğin University. Projects, research, and technical writing."
+url: "https://vinnipukh.github.io"
 baseurl: ""
+
+# Permalinks & Markdown
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# Exclude unnecessary files from build
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
