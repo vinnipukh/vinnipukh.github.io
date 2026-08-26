@@ -4,10 +4,34 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Design Tokens & Themes
+   1. Design Tokens & Themes (Default: Dark Mode)
    -------------------------------------------------------------------------- */
-:root {
-  /* Light Mode Palette */
+:root,
+html[data-theme="dark"] {
+  /* Dark Mode Palette (Default) */
+  --bg: #09090b;
+  --surface: #121215;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+  --border-hover: #52525b;
+  --accent: #f4f4f5;
+  --accent-subtle: #18181b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --code-bg: #18181b;
+  --code-border: #27272a;
+  --tag-bg: #1c1c21;
+  --tag-text: #a1a1aa;
+
+  /* Tactile Spring Physics */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --transition-tactile: transform 0.22s var(--ease-spring), border-color 0.15s ease, box-shadow 0.22s ease, background-color 0.15s ease, color 0.15s ease;
+  --transition-fast: transform 0.05s ease-out, border-color 0.05s ease-out, box-shadow 0.05s ease-out;
+}
+
+html[data-theme="light"] {
+  /* Light Mode Palette (Optional) */
   --bg: #fafafa;
   --surface: #ffffff;
   --text: #18181b;
@@ -22,31 +46,6 @@
   --code-border: #e4e4e7;
   --tag-bg: #f4f4f5;
   --tag-text: #52525b;
-
-  /* Tactile Spring Physics */
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --transition-tactile: transform 0.22s var(--ease-spring), border-color 0.15s ease, box-shadow 0.22s ease, background-color 0.15s ease, color 0.15s ease;
-  --transition-fast: transform 0.05s ease-out, border-color 0.05s ease-out, box-shadow 0.05s ease-out;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark Mode Palette */
-    --bg: #09090b;
-    --surface: #121215;
-    --text: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --border: #27272a;
-    --border-hover: #52525b;
-    --accent: #f4f4f5;
-    --accent-subtle: #18181b;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 6px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
-    --code-bg: #18181b;
-    --code-border: #27272a;
-    --tag-bg: #1c1c21;
-    --tag-text: #a1a1aa;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -133,13 +132,42 @@ body {
   color: var(--text);
 }
 
-@media (max-width: 520px) {
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.theme-toggle-btn {
+  padding: 0.35rem 0.5rem !important;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--text);
+}
+
+.lang-btn {
+  padding: 0.25rem 0.55rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
   .site-header {
     margin-bottom: 2rem;
     gap: 0.85rem;
   }
   .site-nav {
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
   .site-nav a {
     font-size: 0.875rem;

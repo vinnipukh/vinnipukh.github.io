@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+{% assign is_tr = false %}
+{% if page.lang == 'tr' or page.url contains '/tr/' %}
+  {% assign is_tr = true %}
+{% endif %}
+<html lang="{% if is_tr %}tr{% else %}en{% endif %}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +12,63 @@
   <meta name="author" content="vinnipukh">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="site-wrapper">
     <header class="site-header">
-      <a href="{{ '/' | relative_url }}" class="tactile-btn" aria-label="Home">
+      <a href="{% if is_tr %}{{ '/tr/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" class="tactile-btn" aria-label="Home">
         <span style="font-weight: 600;">vinnipukh</span>
       </a>
+      
       <nav class="site-nav" aria-label="Main Navigation">
-        <a href="{{ '/' | relative_url }}" class="{% if page.url == '/' %}active{% endif %}">Home</a>
-        <a href="{{ '/projects/' | relative_url }}" class="{% if page.url contains '/projects' %}active{% endif %}">Projects</a>
-        <a href="{{ '/publications/' | relative_url }}" class="{% if page.url contains '/publications' %}active{% endif %}">Publications</a>
-        <a href="{{ '/cv/' | relative_url }}" class="{% if page.url contains '/cv' %}active{% endif %}">CV</a>
+        {% if is_tr %}
+          <a href="{{ '/tr/' | relative_url }}" class="{% if page.url == '/tr/' or page.url == '/tr/index.html' %}active{% endif %}">Ana Sayfa</a>
+          <a href="{{ '/tr/projects/' | relative_url }}" class="{% if page.url contains '/tr/projects' %}active{% endif %}">Projeler</a>
+          <a href="{{ '/tr/publications/' | relative_url }}" class="{% if page.url contains '/tr/publications' %}active{% endif %}">Yayınlar</a>
+          <a href="{{ '/tr/cv/' | relative_url }}" class="{% if page.url contains '/tr/cv' %}active{% endif %}">CV</a>
+        {% else %}
+          <a href="{{ '/' | relative_url }}" class="{% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
+          <a href="{{ '/projects/' | relative_url }}" class="{% if page.url contains '/projects' and page.url contains '/tr/' == false %}active{% endif %}">Projects</a>
+          <a href="{{ '/publications/' | relative_url }}" class="{% if page.url contains '/publications' and page.url contains '/tr/' == false %}active{% endif %}">Publications</a>
+          <a href="{{ '/cv/' | relative_url }}" class="{% if page.url contains '/cv' and page.url contains '/tr/' == false %}active{% endif %}">CV</a>
+        {% endif %}
+        
         <a href="https://github.com/vinnipukh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+        <div class="nav-actions">
+          {% if is_tr %}
+            {% if page.url == '/tr/' or page.url == '/tr/index.html' %}
+              {% assign switch_url = '/' %}
+            {% else %}
+              {% assign switch_url = page.url | replace: '/tr/', '/' %}
+            {% endif %}
+            <a href="{{ switch_url | relative_url }}" class="tactile-btn lang-btn" title="Switch to English" aria-label="Switch to English">EN</a>
+          {% else %}
+            {% if page.url == '/' or page.url == '/index.html' %}
+              {% assign switch_url = '/tr/' %}
+            {% else %}
+              {% assign switch_url = '/tr' | append: page.url %}
+            {% endif %}
+            <a href="{{ switch_url | relative_url }}" class="tactile-btn lang-btn" title="Türkçe'ye geç" aria-label="Türkçe'ye geç">TR</a>
+          {% endif %}
+
+          <button id="theme-toggle" class="tactile-btn theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <!-- Icon rendered by JS -->
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -32,5 +80,34 @@
       <span>&copy; {{ 'now' | date: "%Y" }} vinnipukh</span>
     </footer>
   </div>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      var sunIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+      var moonIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+      function updateIcon() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isLight = current === 'light';
+        toggle.innerHTML = isLight ? moonIcon : sunIcon;
+        var label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+
+      updateIcon();
+
+      toggle.addEventListener('click', function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        updateIcon();
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -2,12 +2,21 @@
 layout: default
 ---
 
+{% assign is_tr = false %}
+{% if page.lang == 'tr' or page.url contains '/tr/' %}
+  {% assign is_tr = true %}
+{% endif %}
+
 <section class="profile-section">
   <div class="profile-header">
     <h1>Arhan</h1>
   </div>
   <p class="profile-bio">
-    AI &amp; Data Engineering Student at <a href="https://www.ozyegin.edu.tr/" target="_blank" rel="noopener noreferrer">Özyeğin University</a>.
+    {% if is_tr %}
+      <a href="https://www.ozyegin.edu.tr/" target="_blank" rel="noopener noreferrer">Özyeğin Üniversitesi</a>'nde Yapay Zekâ ve Veri Mühendisliği Öğrencisi.
+    {% else %}
+      AI &amp; Data Engineering Student at <a href="https://www.ozyegin.edu.tr/" target="_blank" rel="noopener noreferrer">Özyeğin University</a>.
+    {% endif %}
   </p>
   <div class="profile-actions">
     <a href="https://github.com/vinnipukh" target="_blank" rel="noopener noreferrer" class="tactile-btn">
@@ -16,7 +25,7 @@ layout: default
     </a>
     <a href="mailto:vinni@disroot.org" class="tactile-btn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-      Email
+      {% if is_tr %}E-posta{% else %}Email{% endif %}
     </a>
   </div>
 </section>
@@ -24,7 +33,7 @@ layout: default
 {{ content }}
 
 <section class="projects-section">
-  <div class="section-label">Selected Projects</div>
+  <div class="section-label">{% if is_tr %}Seçilmiş Projeler{% else %}Selected Projects{% endif %}</div>
   <div class="projects-grid">
     <a href="https://spoilerless.net" target="_blank" rel="noopener noreferrer" class="tactile-card">
       <div>
@@ -32,7 +41,13 @@ layout: default
           <span class="tactile-card-title">spoilerless.net</span>
           <span class="tactile-card-arrow">↗</span>
         </div>
-        <p class="tactile-card-desc">A spoiler-aware, source-grounded television-series knowledge graph application.</p>
+        <p class="tactile-card-desc">
+          {% if is_tr %}
+            Dizi ve televizyon yapımları için spoiler duyarlı, kaynağa dayalı bilgi grafiği uygulaması.
+          {% else %}
+            A spoiler-aware, source-grounded television-series knowledge graph application.
+          {% endif %}
+        </p>
       </div>
       <div class="tactile-card-footer">
         <span class="tag">Knowledge Graph</span>
@@ -44,10 +59,16 @@ layout: default
     <a href="https://github.com/vinnipukh/inflationstudymirror" target="_blank" rel="noopener noreferrer" class="tactile-card">
       <div>
         <div class="tactile-card-header">
-          <span class="tactile-card-title">Inflation Study</span>
+          <span class="tactile-card-title">{% if is_tr %}Enflasyon Çalışması{% else %}Inflation Study{% endif %}</span>
           <span class="tactile-card-arrow">↗</span>
         </div>
-        <p class="tactile-card-desc">A data pipeline and analytics platform tracking price changes across Turkish retailers over time, featuring a Falcon REST API and Streamlit dashboard.</p>
+        <p class="tactile-card-desc">
+          {% if is_tr %}
+            Türkiye'deki perakende fiyat değişimlerini zaman içinde izleyen veri toplama ve analiz platformu; Falcon REST API ve Streamlit paneli ile desteklenmektedir.
+          {% else %}
+            A data pipeline and analytics platform tracking price changes across Turkish retailers over time, featuring a Falcon REST API and Streamlit dashboard.
+          {% endif %}
+        </p>
       </div>
       <div class="tactile-card-footer">
         <span class="tag">Python</span>
@@ -60,7 +81,7 @@ layout: default
 </section>
 
 <section class="posts-section">
-  <div class="section-label">Writing &amp; Articles</div>
+  <div class="section-label">{% if is_tr %}Yazılar ve Makaleler{% else %}Writing &amp; Articles{% endif %}</div>
   <div class="posts-list">
     {% for post in site.posts %}
     <a href="{{ post.url | relative_url }}" class="post-row">
