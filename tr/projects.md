@@ -10,6 +10,15 @@ Geliştirdiğim seçilmiş sistemler, uygulamalar ve araştırma prototipleri.
 
 ---
 
+### [hukum1 ve hukum1nlp](https://vinnipukh.github.io/hukum-benchmarks/)
+**hukum1 ve hukum1nlp, Türkçe karar modellerine ilk adımım**
+
+- hüküm1, 260 insan-altın HakemBench sorusunda **67,7** puanla altı model arasında en yüksek skora ulaşıyor.
+- hüküm1nlp, 7 parkur üzerinden **79,1** HakemBench ortalamasıyla yine en yüksek.
+- hüküm1nlp, tam XNLI-tr test setinde **82,6** puan alıyor (hüküm1: 74,4).
+
+---
+
 ### [spoilerless.net](https://spoilerless.net)
 **Dizi ve televizyon yapımları için spoiler duyarlı, kaynağa dayalı bilgi grafiği uygulaması.**
 
@@ -49,12 +58,3 @@ Geliştirdiğim seçilmiş sistemler, uygulamalar ve araştırma prototipleri.
 - Hasta hafıza değerlendirmeleri ve ilaç takibi için kapsamlı kullanıcı akışları ve fonksiyonel tel kafes (wireframe) tasarımları.
 - Temel makine öğrenimi modellemesi için Python ve Pandas kullanılarak hazırlanan veri ön işleme ve öznitelik mühendisliği hattı.
 - TEKNOFEST Sağlıkta Yapay Zekâ kategorisinde ön eleme aşamasını başarıyla tamamlama.
-
----
-
-### [hukum1 ve hukum1nlp](https://vinnipukh.github.io/hukum-benchmarks/)
-**hukum1 ve hukum1nlp, Türkçe karar modellerine ilk adımım**
-
-- **67,7:** hüküm1, 260 insan-altın HakemBench sorusunda, altı model arasında en yüksek.
-- **79,1:** hüküm1nlp, 7 parkur üzerinden HakemBench ortalaması, yine en yüksek.
-- **82,6:** hüküm1nlp, tam XNLI-tr test setinde (hüküm1: 74,4).

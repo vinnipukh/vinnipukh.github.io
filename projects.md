@@ -9,6 +9,15 @@ Here is a collection of featured systems, applications, and research prototypes.
 
 ---
 
+### [hukum1 and hukum1nlp](https://vinnipukh.github.io/hukum-benchmarks/)
+**hukum1 and hukum1nlp, a first step of mine into turkish decision models**
+
+- hüküm1 scores **67.7** on the 260 human-gold HakemBench questions, the highest of the six models.
+- hüküm1nlp reaches a HakemBench mean of **79.1** over 7 tracks, also the highest.
+- hüküm1nlp gets **82.6** on the full XNLI-tr test (hüküm1: 74.4).
+
+---
+
 ### [spoilerless.net](https://spoilerless.net)
 **A spoiler-aware, source-grounded television-series knowledge graph application.**
 
@@ -48,12 +57,3 @@ Here is a collection of featured systems, applications, and research prototypes.
 - Comprehensive UX architecture and functional wireframes for patient memory assessments and medication tracking.
 - Preprocessing and tabular feature engineering pipeline built with Python and Pandas for baseline ML modeling.
 - Qualified for the preliminary evaluation stage of the TEKNOFEST Health AI track.
-
----
-
-### [hukum1 and hukum1nlp](https://vinnipukh.github.io/hukum-benchmarks/)
-**hukum1 and hukum1nlp, a first step of mine into turkish decision models**
-
-- **67.7:** hüküm1 on the 260 human-gold HakemBench questions, the highest of the six models.
-- **79.1:** hüküm1nlp, HakemBench mean over 7 tracks, also the highest.
-- **82.6:** hüküm1nlp on the full XNLI-tr test (hüküm1: 74.4).
