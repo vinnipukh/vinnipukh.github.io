@@ -18,6 +18,15 @@ Here is a collection of featured systems, applications, and research prototypes.
 
 ---
 
+### [pijamas](https://github.com/vinnipukh/pijamas)
+**pijamas, claude code in java**
+
+- Coded by hand.
+- Codecrafters build your own claude code in java.
+- I aim to make it a very lightweight pi port in java.
+
+---
+
 ### [spoilerless.net](https://spoilerless.net)
 **A spoiler-aware, source-grounded television-series knowledge graph application.**
 

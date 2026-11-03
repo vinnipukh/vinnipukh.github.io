@@ -19,6 +19,15 @@ Geliştirdiğim seçilmiş sistemler, uygulamalar ve araştırma prototipleri.
 
 ---
 
+### [pijamas](https://github.com/vinnipukh/pijamas)
+**pijamas, java ile claude code**
+
+- Elle kodlandı.
+- Codecrafters "build your own claude code in java" kursu.
+- Java'da çok hafif bir pi portu yapmayı hedefliyorum.
+
+---
+
 ### [spoilerless.net](https://spoilerless.net)
 **Dizi ve televizyon yapımları için spoiler duyarlı, kaynağa dayalı bilgi grafiği uygulaması.**
 
